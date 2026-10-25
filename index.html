@@ -3,7 +3,13 @@
 <meta name="robots" content="noindex">
 <title>Moved to voice.dirksen.pw</title>
 <script>
-for (const key of Object.keys(localStorage)) if (key.startsWith('voice.')) localStorage.removeItem(key);
-location.replace('https://voice.dirksen.pw/#old-origin-cleared');
+(async () => {
+  for (const key of Object.keys(localStorage)) if (key.startsWith('voice.')) localStorage.removeItem(key);
+  try {
+    for (const registration of await navigator.serviceWorker?.getRegistrations() ?? []) if (new URL(registration.scope).pathname === '/voice/') await registration.unregister();
+    for (const name of await caches.keys()) if (name.startsWith('voice-shell-')) await caches.delete(name);
+  } catch {}
+  location.replace('https://voice.dirksen.pw/#former-origin-cleared');
+})();
 </script>
 <a href="https://voice.dirksen.pw/">voice.dirksen.pw</a>
