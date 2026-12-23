@@ -7,7 +7,7 @@
   for (const storage of [localStorage, sessionStorage]) for (const key of Object.keys(storage)) if (key.startsWith('voice.')) storage.removeItem(key);
   try {
     for (const registration of await navigator.serviceWorker?.getRegistrations() ?? []) if (new URL(registration.scope).pathname === '/voice/') await registration.unregister();
-    for (const name of await caches.keys()) if (name.startsWith('voice-')) await caches.delete(name);
+    for (const name of await caches.keys()) if (name.startsWith('voice-') || name === 'transformers-cache') await caches.delete(name);
   } catch {}
   location.replace('https://voice.dirksen.pw/#former-origin-cleared');
 })();
